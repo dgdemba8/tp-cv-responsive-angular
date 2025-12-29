@@ -318,3 +318,159 @@ hr {
     background: linear-gradient(to right, transparent, #B86152, transparent);
     margin: 30px 0;
 }
+
+/* PARTIE 3 : OPTIMISATIONS POUR ÉCRANS LARGES */
+
+/* Classes utilitaires supplémentaires */
+.text-accent {
+    color: #E0573F !important;
+}
+
+.border-accent {
+    border-color: #E0573F !important;
+}
+
+.bg-accent {
+    background-color: #E0573F !important;
+}
+
+/* Header optimisé pour desktop */
+@media (min-width: 768px) {
+    header {
+        padding: 60px 0;
+    }
+    
+    .display-4 {
+        font-size: 3.5rem;
+        line-height: 1.1;
+    }
+    
+    .about-section {
+        padding-left: 30px;
+        border-left: 3px solid #E0573F;
+    }
+    
+    header img {
+        width: 180px;
+        height: 180px;
+        border-width: 5px;
+    }
+}
+
+@media (min-width: 992px) {
+    header {
+        padding: 80px 0;
+    }
+    
+    .display-4 {
+        font-size: 4rem;
+    }
+    
+    header img {
+        width: 200px;
+        height: 200px;
+    }
+    
+    /* Effet de profondeur sur desktop */
+    .darkZone, .lightZone {
+        transition: all 0.3s ease;
+    }
+    
+    .darkZone:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    }
+    
+    .lightZone:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+}
+
+/* Amélioration des sections sur desktop */
+@media (min-width: 768px) {
+    /* Meilleur espacement entre sections */
+    section {
+        margin-bottom: 35px;
+    }
+    
+    section section {
+        padding-left: 20px;
+        border-left: 2px solid rgba(184, 97, 82, 0.3);
+    }
+    
+    /* Organisation en grille pour les sous-sections */
+    .experience-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 25px;
+    }
+    
+    /* Amélioration de la lisibilité */
+    .lead {
+        font-size: 1.2rem;
+        line-height: 1.8;
+    }
+}
+
+/* Ordre des éléments selon la taille d'écran */
+@media (max-width: 767px) {
+    /* Sur mobile : l'ordre par défaut du HTML est bon */
+    /* Photo puis nom puis description */
+}
+
+@media (min-width: 768px) {
+    /* Sur tablette/desktop : Nom+photo à gauche, description à droite */
+    .order-md-1 {
+        order: 1;
+    }
+    
+    .order-md-2 {
+        order: 2;
+    }
+}
+
+/* Amélioration des listes sur grands écrans */
+@media (min-width: 992px) {
+    ul {
+        padding-left: 30px;
+    }
+    
+    li {
+        margin-bottom: 12px;
+        font-size: 1.05rem;
+    }
+    
+    /* Icônes plus sophistiquées pour desktop */
+    .darkZone li::before {
+        content: "✓";
+        color: #E0573F;
+        font-weight: bold;
+        font-size: 1.1em;
+    }
+    
+    .lightZone li::before {
+        content: "➤";
+        color: #B86152;
+        font-size: 1em;
+    }
+}
+
+/* Séparateurs élégants pour desktop */
+.section-divider {
+    height: 3px;
+    background: linear-gradient(to right, #B86152, #E0573F);
+    width: 100px;
+    margin: 30px 0;
+    border: none;
+}
+
+/* quelques animation subtile pour les titres */
+h1, h2 {
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+h1:hover, h2:hover {
+    color: #E0573F;
+}

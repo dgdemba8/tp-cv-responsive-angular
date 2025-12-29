@@ -1,0 +1,105 @@
+/* Import de la police Sansation */
+@font-face {
+    font-family: 'Sansation';
+    src: url('Sansation_Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Sansation';
+    src: url('Sansation_Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Sansation';
+    src: url('Sansation_Italic.ttf') format('truetype');
+    font-weight: normal;
+    font-style: italic;
+}
+
+/* Appliquons la meme police à tout le document */
+body {
+    font-family: 'Sansation', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Les classes pour les zones sombres et claires */
+.darkZone {
+    background-color: #2C3E50;  /* Bleu nuit */
+    color: #ECF0F1;  /* Gris très clair */
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.lightZone {
+    background-color: #ECF0F1;  /* Gris très clair */
+    color: #2C3E50;  /* Bleu nuit */
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+/* Styles pour les titres h1 */
+h1 {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid currentColor;
+    padding-bottom: 0.5rem;
+}
+
+/* Style pour le header */
+header {
+    text-align: center;
+    padding: 20px 0;
+}
+
+header img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 20px 0;
+}
+
+/* Style pour les listes */
+ul {
+    padding-left: 20px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+/* Le responsive pour petits écrans */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 1.5rem;
+    }
+    
+    header img {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .darkZone, .lightZone {
+        padding: 15px;
+    }
+}
+
+/* Ca c'est pour les très petits écrans */
+@media (max-width: 576px) {
+    h1 {
+        font-size: 1.3rem;
+    }
+    
+    header img {
+        width: 100px;
+        height: 100px;
+    }
+}

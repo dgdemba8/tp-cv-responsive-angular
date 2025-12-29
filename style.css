@@ -20,43 +20,87 @@
     font-style: italic;
 }
 
-/* Appliquons la meme police à tout le document */
+/* ===== STYLES DE BASE ===== */
 body {
     font-family: 'Sansation', Arial, sans-serif;
     margin: 0;
     padding: 0;
+    font-size: 16px;
+    line-height: 1.6;
+    background-color: #F5F5F5; /* Fond général clair */
 }
 
-/* Les classes pour les zones sombres et claires */
+/* ===== VOTRE PALETTE MONOCHROMATIQUE TERREUSE ===== */
+/* Basée sur vos couleurs : #B86152, #8F5B52, #E0573F, #614F4C, #36302E, #332523 */
+
 .darkZone {
-    background-color: #2C3E50;  /* Bleu nuit */
-    color: #ECF0F1;  /* Gris très clair */
-    padding: 20px;
-    border-radius: 8px;
+    background-color: #36302E;  /* Votre couleur très foncée (#36302E) */
+    color: #FFFFFF;  /* Texte blanc pour contraste */
+    padding: 25px;
+    border-radius: 10px;
     margin-bottom: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
 }
 
 .lightZone {
-    background-color: #ECF0F1;  /* Gris très clair */
-    color: #2C3E50;  /* Bleu nuit */
-    padding: 20px;
-    border-radius: 8px;
+    background-color: #FFFFFF;  /* Blanc pour la zone claire */
+    color: #36302E;  /* Texte avec votre couleur foncée */
+    padding: 25px;
+    border-radius: 10px;
     margin-bottom: 20px;
+    border: 1px solid #E0E0E0;  /* Bordure subtile grise */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
 }
 
-/* Styles pour les titres h1 */
+/* ===== TYPOGRAPHIE ===== */
 h1 {
+    color: #8F5B52;  /* Votre couleur marron (#8F5B52) */
     font-size: 2rem;
     font-weight: bold;
-    margin-bottom: 1rem;
-    border-bottom: 2px solid currentColor;
-    padding-bottom: 0.5rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 3px solid #B86152;  /* Votre couleur rougeâtre (#B86152) */
+    padding-bottom: 0.6rem;
 }
 
-/* Style pour le header */
+h2 {
+    color: #B86152;  /* Votre couleur rougeâtre (#B86152) */
+    font-size: 1.5rem;
+    margin-bottom: 0.8rem;
+}
+
+h3 {
+    color: #614F4C;  /* Votre couleur gris-marron (#614F4C) */
+    font-size: 1.2rem;
+    margin-bottom: 0.6rem;
+}
+
+/* ===== HEADER ===== */
 header {
+    background: linear-gradient(135deg, #36302E 0%, #614F4C 100%);  /* Dégradé foncé */
+    color: white;
+    padding: 40px 20px;
+    border-radius: 0 0 15px 15px;
+    margin-bottom: 30px;
     text-align: center;
-    padding: 20px 0;
+}
+
+header .container {
+    background-color: transparent;
+}
+
+header span {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+header span:first-child {
+    color: #FFFFFF; /* Blanc */
+}
+
+header span:last-child {
+    color: #B86152; /* Votre couleur d'accent (#B86152) */
 }
 
 header img {
@@ -65,21 +109,107 @@ header img {
     border-radius: 50%;
     object-fit: cover;
     margin: 20px 0;
+    border: 4px solid #B86152;  /* Bordure avec votre couleur d'accent */
+    box-shadow: 0 4px 12px rgba(54, 48, 46, 0.3);
 }
 
-/* Style pour les listes */
+/* Style pour la section "A propos de nous" */
+header section {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+header section h1 {
+    color: #FFFFFF;
+    border-bottom: 2px solid #B86152;
+}
+
+header section p {
+    color: #E0E0E0;
+    line-height: 1.8;
+}
+
+/* ===== LISTES ===== */
 ul {
-    padding-left: 20px;
+    padding-left: 25px;
 }
 
 li {
-    margin-bottom: 8px;
+    margin-bottom: 10px;
+    position: relative;
+    line-height: 1.6;
 }
 
-/* Le responsive pour petits écrans */
-@media (max-width: 768px) {
+.darkZone li::before {
+    content: "•";
+    color: #E0573F;  /* Votre couleur vive (#E0573F) */
+    font-size: 1.5em;
+    position: absolute;
+    left: -20px;
+}
+
+.lightZone li::before {
+    content: "►";
+    color: #B86152;  /* Votre couleur rougeâtre (#B86152) */
+    font-size: 0.9em;
+    position: absolute;
+    left: -20px;
+}
+
+/* ===== SECTIONS SPÉCIFIQUES ===== */
+section section {
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px dashed #E0E0E0;
+}
+
+section section:last-child {
+    border-bottom: none;
+}
+
+strong {
+    color: #E0573F;  /* Votre couleur la plus vive (#E0573F) pour les emphases */
+}
+
+/* ===== RESPONSIVE MOBILE-FIRST ===== */
+
+/* Mobile - priorité absolue */
+@media (max-width: 576px) {
+    body {
+        font-size: 15px;
+    }
+    
+    .container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+    
+    .darkZone, .lightZone {
+        padding: 20px 15px;
+        margin: 15px 0;
+        border-radius: 8px;
+    }
+    
     h1 {
         font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+    
+    h2 {
+        font-size: 1.2rem;
+    }
+    
+    h3 {
+        font-size: 1.1rem;
+    }
+    
+    header span {
+        font-size: 1.8rem;
     }
     
     header img {
@@ -87,19 +217,104 @@ li {
         height: 120px;
     }
     
-    .darkZone, .lightZone {
+    header {
+        padding: 25px 15px;
+    }
+    
+    header section {
         padding: 15px;
+    }
+    
+    ul {
+        padding-left: 20px;
     }
 }
 
-/* Ca c'est pour les très petits écrans */
-@media (max-width: 576px) {
-    h1 {
-        font-size: 1.3rem;
+/* Tablette */
+@media (min-width: 576px) and (max-width: 768px) {
+    .darkZone, .lightZone {
+        padding: 22px;
     }
     
     header img {
-        width: 100px;
-        height: 100px;
+        width: 140px;
+        height: 140px;
     }
+    
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    header span {
+        font-size: 2.2rem;
+    }
+}
+
+/* Desktop */
+@media (min-width: 992px) {
+    body {
+        font-size: 17px;
+        line-height: 1.7;
+    }
+    
+    .container {
+        max-width: 1140px;
+    }
+    
+    .darkZone, .lightZone {
+        padding: 30px;
+    }
+    
+    header img {
+        width: 160px;
+        height: 160px;
+        transition: transform 0.3s ease;
+    }
+    
+    header img:hover {
+        transform: scale(1.05);
+    }
+    
+    .darkZone:hover, .lightZone:hover {
+        transform: translateY(-5px);
+        transition: transform 0.3s ease;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+    
+    header span {
+        font-size: 3rem;
+    }
+}
+
+/* ===== UTILITAIRES ===== */
+/* Boutons si vous en ajoutez plus tard */
+.btn-primary {
+    background-color: #B86152;
+    border-color: #B86152;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #8F5B52;
+    border-color: #8F5B52;
+}
+
+/* Effets de survol pour les liens */
+a {
+    color: #E0573F;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #B86152;
+    text-decoration: underline;
+}
+
+/* Séparateurs */
+hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #B86152, transparent);
+    margin: 30px 0;
 }
